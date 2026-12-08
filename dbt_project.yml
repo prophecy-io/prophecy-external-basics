@@ -1,0 +1,11 @@
+name: "prophecy_external_basics"
+version: "0.1"
+config-version: 2
+require-dbt-version:
+- ">=1.0.0"
+- "<2.0.0"
+macro-paths:
+- "macros"
+vars:
+  prophecy_external_basics_version: "0.1.0.dev0"
+  prophecy_external_basics_orchestrate_commit: "e8b8d16cb385ac589b75922d0c7b81461e9726c8"
