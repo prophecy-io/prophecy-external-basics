@@ -7,7 +7,7 @@
 
       {{ config(
           materialized = 'prophecy_target',
-          prophecy_target = prophecy_write_snowflakestage(
+          prophecy_target = prophecy_external_basics.prophecy_write_snowflakestage(
               connection = '<connection name>',
               path = '/exports/file.csv',
               format = 'csv'
@@ -78,9 +78,13 @@
         format__properties__valueTag (string): Tag name used for simple scalar values when needed. Default is _VALUE
         format__properties__xmlDeclaration (string): XML declaration content written at the start of the document. Provide only the inner content without the surrounding <? ?> markers (e.g. version="1.0" encoding="UTF-8" standalone="yes"). Matches Spark's xml writer 'declaration' option.
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_snowflakestage, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_snowflakestage(connection=none, path=none, format=none) %}
     {%- set definition = {'kind': 'SnowflakeStageTarget', 'connection': connection, 'path': path, 'format': format} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

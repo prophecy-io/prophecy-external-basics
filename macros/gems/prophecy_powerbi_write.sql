@@ -4,8 +4,8 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_powerbi_write(
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_powerbi_write(
             connection = '<connection name>',
             workspaceName = '<workspaceName>',
             datasetType = 'datasetName',
@@ -27,9 +27,13 @@
       skipIfZeroRows (boolean): When true, skips the write when the input has no rows. Default is false
       workspaceName (string): Power BI workspace name, exactly as in Power BI, e.g. 'Sales Analytics'
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_powerbi_write, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_powerbi_write(connection=none, workspaceName=none, datasetType=none, datasetTables=none) %}
     {%- set definition = {'connection': connection, 'workspaceName': workspaceName, 'datasetType': datasetType, 'datasetTables': datasetTables} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

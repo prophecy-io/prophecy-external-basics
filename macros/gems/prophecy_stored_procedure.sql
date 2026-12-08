@@ -4,7 +4,7 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_orchestrated": prophecy_stored_procedure(
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_stored_procedure(
             connector = {'kind': '<kind>', 'type': 'connector', 'properties': {'id': '<connection name>'}},
             storedProcedureIdentifier = '<storedProcedureIdentifier>',
             parameters = {'<key>': '<value>'},
@@ -30,9 +30,13 @@
       procedureParameters (array): Procedure parameter metadata populated by planner. Contains parameter names. types. and directions (IN/OUT/INOUT). Automatically filled during query planning. Do not set manually. Used internally for execution planning
       storedProcedureIdentifier (string): Fully qualified name of the stored procedure to call. Format - database.schema.procedure_name or schema.procedure_name depending on database. mydb.dbo.sp_process_data. (SQL Server). my_schema.process_data. (PostgreSQL). Required to identify which procedure to execute
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_stored_procedure, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_stored_procedure(connector=none, storedProcedureIdentifier=none, parameters=none, passThroughColumns=none) %}
     {%- set definition = {'connector': connector, 'storedProcedureIdentifier': storedProcedureIdentifier, 'parameters': parameters, 'passThroughColumns': passThroughColumns} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

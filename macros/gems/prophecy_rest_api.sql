@@ -4,7 +4,7 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_orchestrated": prophecy_rest_api(
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_rest_api(
             oAuthConnector = '<connection name>',
             credentials = {'type': 'secret', 'kind': 'prophecy', 'subKind': 'text', 'properties': {'name': '<secret name>'}},
             targetColumnName = '<targetColumnName>',
@@ -50,9 +50,13 @@
       url (string): API endpoint URL, called once per input row (once if no input); {{ column }} is the current row's value, filled in by Prophecy (e.g. 'https://api.x.com/users/{{ user_id }}')
       waitForAsync (boolean): When enabled. polls the API until asyncPathQuery evaluates false or maxAttempts is reached
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_rest_api, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_rest_api(oAuthConnector=none, targetColumnName=none, url=none, method=none, body=none, params=none, headers=none, parseAPIResponse=none, autoFlattenStruct=none, authType=none, credentials=none) %}
     {%- set definition = {'oAuthConnector': oAuthConnector, 'targetColumnName': targetColumnName, 'url': url, 'method': method, 'body': body, 'params': params, 'headers': headers, 'parseAPIResponse': parseAPIResponse, 'autoFlattenStruct': autoFlattenStruct, 'authType': authType, 'credentials': credentials} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

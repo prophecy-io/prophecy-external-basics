@@ -14,6 +14,7 @@
         format__timeFormatRef (string): Time format string for parsing time columns from Smartsheet. Supports standard time format patterns like HH -mm -ss. hh -mm -ss a. HH -mm. Used to correctly interpret time values stored in Smartsheet cells
         format__timestampFormatRef (string): Timestamp format string for parsing timestamp columns from Smartsheet. Combines date and time patterns like YYYY-MM-DD HH -mm -ss. DD/MM/YYYY hh -mm -ss a. Used to correctly interpret datetime values stored in Smartsheet cells
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_smartsheet, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_smartsheet(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

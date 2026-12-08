@@ -4,7 +4,7 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_orchestrated": prophecy_directory(
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_directory(
             connector = {'kind': '<kind>', 'type': 'connector', 'properties': {'id': '<connection name>'}},
             integration = '<integration>',
             path = '<path>'
@@ -20,9 +20,13 @@
       pattern (string): Keeps only entries whose name matches, e.g. '*.csv' or 'data_*'. Matches the name, not the path; * and ? only. Empty keeps everything
       recursive (boolean): When true, also lists everything inside subfolders. Default is false
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_directory, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_directory(connector=none, integration=none, path=none) %}
     {%- set definition = {'connector': connector, 'integration': integration, 'path': path} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

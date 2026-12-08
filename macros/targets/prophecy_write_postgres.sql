@@ -7,7 +7,7 @@
 
       {{ config(
           materialized = 'prophecy_target',
-          prophecy_target = prophecy_write_postgres(
+          prophecy_target = prophecy_external_basics.prophecy_write_postgres(
               connection = '<connection name>',
               format = 'postgres'
           )
@@ -52,9 +52,13 @@
         properties__tableFullName__name (string): Name of the table itself. customers or orders or fact_sales. Actual table identifier within the schema
         properties__tableFullName__schema (string): Name of the schema within the database. public or dbo or sales_schema. Second level container for organizing tables
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_postgres, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_postgres(connection=none, format=none) %}
     {%- set definition = {'kind': 'PostgresTarget', 'connection': connection, 'format': format} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

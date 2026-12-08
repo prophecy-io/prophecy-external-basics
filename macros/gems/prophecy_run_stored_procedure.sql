@@ -4,7 +4,7 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_orchestrated": prophecy_run_stored_procedure(
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_run_stored_procedure(
             connector = {'kind': '<kind>', 'type': 'connector', 'properties': {'id': '<connection name>'}},
             connectionType = 'mssql',
             storedProcedure = '<storedProcedure>'
@@ -16,9 +16,13 @@
       connector (connector): The connection to run the stored procedure on
       storedProcedure (string)
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_run_stored_procedure, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_run_stored_procedure(connector=none) %}
     {%- set definition = {'connector': connector} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

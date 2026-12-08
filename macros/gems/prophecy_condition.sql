@@ -4,8 +4,8 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_condition(
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_condition(
             conditions = [{'expression': '<expression>', 'portSlug': 'out0'}],
             outputPortSlugs = ['out0', 'out1']
           )
@@ -19,9 +19,13 @@
           portSlug (string): Output port slug
       outputPortSlugs (array): Every output port in port order, including the one with no condition (the "else" branch). Each is named out<N>
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_condition, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_condition() %}
     {%- set definition = {} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

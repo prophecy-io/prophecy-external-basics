@@ -97,6 +97,7 @@
         fileOperationProperties__xsdFilePath (string)
         maxParallelConnections (integer): Maximum number of parallel requests used to read a file when parallel read is enabled. Unset or 0 means 1. Capped at 8
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_sharepoint, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_sharepoint(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

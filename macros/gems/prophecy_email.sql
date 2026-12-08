@@ -4,8 +4,8 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_email(
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_email(
             connection = '<connection name>',
             to = ['<to>'],
             subject = '<subject>',
@@ -43,9 +43,13 @@
       toColumn (string): Name of the in0 column holding each row's recipient addresses, one or comma-separated, e.g. customer_email. Used when toFromColumn is true
       toFromColumn (boolean): When true, sends one email per row of in0, to the addresses in toColumn. When false, sends to the to list. Default is false
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_email, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_email(connection=none, to=none, subject=none, body=none, includeData=none, fileFormat=none, fileName=none, hasTemplate=none) %}
     {%- set definition = {'connection': connection, 'to': to, 'subject': subject, 'body': body, 'includeData': includeData, 'fileFormat': fileFormat, 'fileName': fileName, 'hasTemplate': hasTemplate} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

@@ -4,8 +4,8 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_tableau_write(
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_tableau_write(
             connection = '<connection name>',
             dataSource = '<dataSource>',
             projectName = '<projectName>',
@@ -19,9 +19,13 @@
       projectName (string): Name of the Tableau project where the data source will be published, e.g. 'default'
       skipIfZeroRows (boolean): When true, skips the write when the input has no rows. Default is false
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_tableau_write, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_tableau_write(connection=none) %}
     {%- set definition = {'connection': connection} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

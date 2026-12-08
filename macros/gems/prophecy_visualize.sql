@@ -4,17 +4,24 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_visualize(description = '<description>', label = '<label>')
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_visualize(
+            description = '<description>',
+            label = '<label>'
+          )
       }) }}
 -#}
 {#- Reference for whoever writes this call: the arguments of a Visualize, from its gem spec. All named:
       description (string): Optional note on what the rows are
       label (string): Optional name for the rows
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_visualize, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_visualize() %}
     {%- set definition = {} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

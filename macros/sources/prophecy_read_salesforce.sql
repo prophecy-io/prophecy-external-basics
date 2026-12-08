@@ -18,6 +18,7 @@
         sfobj (string): Salesforce standard or custom object name. Used when ReadFromSource is sfobj. Examples - Account or Contact or CustomObject__c. Simple way to read all fields from a Salesforce object
         soql (string): Custom Salesforce Object Query Language (SOQL) query. Used when ReadFromSource is soql. Example - SELECT Id. Name FROM Account WHERE Industry = Technology. Provides flexibility for complex queries with filters. JOINs. and relationships
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_salesforce, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_salesforce(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

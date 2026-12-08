@@ -7,7 +7,7 @@
 
       {{ config(
           materialized = 'prophecy_target',
-          prophecy_target = prophecy_write_sharepointlist(
+          prophecy_target = prophecy_external_basics.prophecy_write_sharepointlist(
               connection = '<connection name>',
               format = 'sharepoint_list'
           )
@@ -30,9 +30,13 @@
       of the target itself:
         properties__listName (string): Display name (or internal name/GUID) of the SharePoint List to write to. All input rows are posted as new list items via the Graph API.
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_sharepointlist, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_sharepointlist(connection=none, format=none) %}
     {%- set definition = {'kind': 'SharepointListTarget', 'connection': connection, 'format': format} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

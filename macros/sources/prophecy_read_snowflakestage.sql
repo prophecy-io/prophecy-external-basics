@@ -81,6 +81,7 @@
         fileOperationProperties__outputSheetColumnName (string)
         fileOperationProperties__xsdFilePath (string), recursive (boolean), recursiveFileExtension (string)
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_snowflakestage, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_snowflakestage(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

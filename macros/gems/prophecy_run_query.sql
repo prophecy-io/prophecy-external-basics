@@ -4,7 +4,7 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_orchestrated": prophecy_run_query(
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_run_query(
             tableConnector = {'kind': '<kind>', 'type': 'connector', 'properties': {'id': '<connection name>'}},
             sqlQuery = '<sqlQuery>',
             tableIntegration = '<tableIntegration>'
@@ -16,9 +16,13 @@
       tableConnector (any): Database connection configuration. Type depends on TableIntegration. Contains the selected connection used to establish the warehouse session for executing the query
       tableIntegration (string): Database connection type to run the SQL against. Supported values - oracle. mssql. synapse. redshift. postgres. hana. Determines which warehouse the standalone query is executed on
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_run_query, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_run_query(tableConnector=none) %}
     {%- set definition = {'tableConnector': tableConnector} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

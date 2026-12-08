@@ -7,7 +7,7 @@
 
       {{ config(
           materialized = 'prophecy_target',
-          prophecy_target = prophecy_write_smartsheet(
+          prophecy_target = prophecy_external_basics.prophecy_write_smartsheet(
               connection = '<connection name>',
               path = '/exports/file.smartsheet',
               format = 'smartsheet'
@@ -29,9 +29,13 @@
       for format = 'smartsheet':
         format__properties__header (boolean): Whether to write column headers in the first row of Smartsheet. When true. writes column names as first row. When false. starts writing data from first row. Default is true. Column headers help identify data in Smartsheet
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_smartsheet, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_smartsheet(connection=none, path=none, format=none) %}
     {%- set definition = {'kind': 'SmartsheetTarget', 'connection': connection, 'path': path, 'format': format} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

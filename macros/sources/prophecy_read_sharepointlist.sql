@@ -13,6 +13,7 @@
       of the source itself:
         listName (string): Display name (or internal name) of the SharePoint List to read. All items are fetched via the Graph API and delivered as JSON rows.
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_sharepointlist, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_sharepointlist(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

@@ -7,7 +7,7 @@
 
       {{ config(
           materialized = 'prophecy_target',
-          prophecy_target = prophecy_write_sharepoint(
+          prophecy_target = prophecy_external_basics.prophecy_write_sharepoint(
               connection = '<connection name>',
               path = '/exports/file.csv',
               format = 'csv'
@@ -81,9 +81,13 @@
         properties__addExcelTemplatePath (boolean): When true, use an Excel template file and write data starting from StartCell for XLSX format
         properties__excelTemplatePath (string): Path to the Excel template file in SharePoint to use for XLSX format output
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_sharepoint, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_sharepoint(connection=none, path=none, format=none) %}
     {%- set definition = {'kind': 'SharepointTarget', 'connection': connection, 'path': path, 'format': format} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

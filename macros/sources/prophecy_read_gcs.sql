@@ -97,6 +97,7 @@
         recursive (boolean): When true. recursively reads files from all subdirectories under FilePath. When false. only reads files from the specified directory. Used with RecursiveFileExtension to filter file types during recursive read
         recursiveFileExtension (string): File extension filter for recursive reads. Only files with this extension are read when Recursive is true. csv or parquet or json. Leave empty to read all files. Used to filter file types in recursive directory traversal
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_gcs, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_gcs(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

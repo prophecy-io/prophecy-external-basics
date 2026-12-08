@@ -16,6 +16,7 @@
         tableFullName__schema (string): Name of the schema within the database. public or dbo or sales_schema. Second level container for organizing tables
         warehouseQuery__query (string): SQL query string to be executed against the data warehouse. SELECT * FROM customers WHERE status = active. Can include complex joins. aggregations. and filters. Used for custom data retrieval
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_db2, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_db2(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

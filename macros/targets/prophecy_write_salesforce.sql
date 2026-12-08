@@ -7,7 +7,7 @@
 
       {{ config(
           materialized = 'prophecy_target',
-          prophecy_target = prophecy_write_salesforce(
+          prophecy_target = prophecy_external_basics.prophecy_write_salesforce(
               connection = '<connection name>',
               format = 'salesforce'
           )
@@ -33,9 +33,13 @@
         properties__externalId (string): External ID field name for upsert operations in Salesforce. Used to match existing records. Email__c or Account_ID__c. When specified with upsert write mode. Salesforce updates existing records or inserts new ones based on this field
         properties__objectName (string): Salesforce standard or custom object name to write data to. Examples - Account or Contact or CustomObject__c. Specifies which Salesforce object will receive the data. Required for identifying target object
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_salesforce, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_salesforce(connection=none, format=none) %}
     {%- set definition = {'kind': 'SalesforceTarget', 'connection': connection, 'format': format} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

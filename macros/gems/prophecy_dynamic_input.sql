@@ -4,8 +4,8 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_dynamic_input(
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_dynamic_input(
             tableConnector = {'kind': '<kind>', 'type': 'connector', 'properties': {'id': '<connection name>'}},
             fileConnector = {'kind': '<kind>', 'type': 'connector', 'properties': {'id': '<connection name>'}},
             readOptions = 'modifySQLQuery'
@@ -41,9 +41,13 @@
       xlsxFilePathColumn (string): Name of input column containing XLSX file paths to read. Each row value specifies an XLSX file to load. Example - input column file_path. with values like /path/to/file1.xlsx. Required for XLSX dynamic file reading
       xlsxSheetColumn (string): Name of input column containing sheet names to read from XLSX files. Each row specifies which sheet to read from the file in XlsxFilePathColumn. Sheet1 or Data or Summary. Enables sheet-level control
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_dynamic_input, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_dynamic_input(tableConnector=none, fileConnector=none, readOptions=none) %}
     {%- set definition = {'tableConnector': tableConnector, 'fileConnector': fileConnector, 'readOptions': readOptions} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}

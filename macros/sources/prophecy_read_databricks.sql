@@ -14,6 +14,7 @@
         tableFullName__name (string): Name of the table itself. customers or orders or fact_sales. Actual table identifier within the schema
         tableFullName__schema (string): Name of the schema within the database. public or dbo or sales_schema. Second level container for organizing tables
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_read_databricks, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_read_databricks(label=none) %}
     {#- The call also carries the source's visual definition (connector, format, ...), which the
         editor reads back out of it; running the model only needs the label. Jinja accepts those

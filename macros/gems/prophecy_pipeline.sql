@@ -4,8 +4,8 @@
 
       {{ config({
           "materialized": "prophecy_orchestrated",
-          "prophecy_inputs": prophecy_inputs(ref('<seed or model>')),
-          "prophecy_orchestrated": prophecy_pipeline(
+          "prophecy_inputs": prophecy_external_basics.prophecy_inputs(ref('<seed or model>')),
+          "prophecy_orchestrated": prophecy_external_basics.prophecy_pipeline(
             pipelineName = '<pipelineName>',
             releaseVersion = '<releaseVersion>',
             parameterSet = '<parameterSet>',
@@ -34,9 +34,13 @@
       releaseVersion (string): Release version (published tag) whose code the pipeline runs. Empty runs the calling pipeline's version, or for a dependency named by projectId, the version in packages.yml. Pin a version to stay on known-good code; latest follows the most recently deployed release
       triggerCondition (string): When to run, from the status column of the input (the output of an upstream Pipeline gem): Always (default), AllSuccess, AllFailed, AnySuccess or AnyFailed. Ignored when the input has no status column. Runs it doesn't make are recorded with status skipped. Required
 -#}
+{#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_pipeline, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_pipeline(pipelineName=none, releaseVersion=none, parameterSet=none, triggerCondition=none, enableMaxTriggers=none, failIfChildFails=none, maxTriggers=none, parameters=none, iteratorMode=none) %}
     {%- set definition = {'pipelineName': pipelineName, 'releaseVersion': releaseVersion, 'parameterSet': parameterSet, 'triggerCondition': triggerCondition, 'enableMaxTriggers': enableMaxTriggers, 'failIfChildFails': failIfChildFails, 'maxTriggers': maxTriggers, 'parameters': parameters, 'iteratorMode': iteratorMode} -%}
     {%- do definition.update(kwargs) -%}
+    {%- for key in definition | list -%}
+        {%- if definition[key] is none -%}{%- do definition.pop(key) -%}{%- endif -%}
+    {%- endfor -%}
     {%- set _ = varargs -%}
     {{ return(definition) }}
 {% endmacro %}
