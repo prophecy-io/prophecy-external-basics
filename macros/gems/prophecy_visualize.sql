@@ -11,10 +11,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a Visualize, from its gem spec. All named:
-      description (string): Optional note on what the rows are
-      label (string): Optional name for the rows
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_visualize, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_visualize() %}
     {%- set definition = {} -%}

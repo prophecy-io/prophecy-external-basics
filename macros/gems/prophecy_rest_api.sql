@@ -19,37 +19,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a RestAPI, from its gem spec. All named:
-      apiKeyName (string): Header or query parameter name used when authType is api_key
-      apiKeyPlacement (string): Where to send the API key when authType is api_key. Values - header or query
-      asyncPathQuery (string): JSON/XML path expression used to decide whether async polling should continue
-      authType (string): Authentication type for API calls. Values - none or basic or bearer or api_key. Determines how credentials are sent with requests. Used with Credentials field for secure API access
-      autoFlattenStruct (boolean): When parsed response mode is enabled. maps top-level JSON/XML fields to output columns while nested objects and arrays stay as typed struct/array columns. When false. preserves the entire parsed response as a single struct column
-      body (string): Request body for POST/PUT/PATCH; empty for GET/DELETE. {{ column }} is the current row's value, inserted as is, so quote text values, e.g. {"title": "{{ title }}", "userId": {{ user_id }}}
-      bodyType (string): Request body format. Values - json or xml or text. Used to choose default Content-Type and editor highlighting
-      credentials (secret): The stored secret to authenticate with. A login for basic auth with subKind username_password. Otherwise a token with subKind text. Not used when authType is none or oauth
-      headers (array): HTTP headers, e.g. [{'key': 'Accept', 'value': 'application/json'}]; {{ column }} in a value is the current row's value
-        each item is a dict:
-          key (string)
-          value (string)
-      maxAttempts (integer): Maximum async polling attempts including the first request
-      method (string): HTTP method for API request. Values - GET or POST or PUT or DELETE or PATCH. Determines the type of operation to perform on the API endpoint
-      oAuthConnector (any): The OAuth connection. Used only when authType is oauth
-      params (array): Query parameters added to the URL, e.g. [{'key': 'id', 'value': '{{ user_id }}'}]; {{ column }} in a value is the current row's value
-        each item is a dict:
-          key (string)
-          value (string)
-      parseAPIResponse (boolean): Legacy response parsing flag. When parseResponseAs is absent. true maps to json and false maps to none
-      parseResponseAs (string): none keeps the raw response as text; json or xml parse it, and then the output columns must be declared (the input columns plus the parsed response)
-      pollInterval (integer): Seconds to wait between async polling attempts
-      retryAttempts (integer): Additional retry attempts after the first failed request
-      retryDelay (integer): Seconds to wait before each retry
-      retryEnabled (boolean): When enabled. retry transient network/HTTP failures
-      skipIfZeroRows (boolean): When enabled. skips execution if all input data contains zero rows. Default is false. Legacy/backward-compatible field not shown in new revamp UI
-      targetColumnName (string): Output column holding the response; the output is the input columns plus this one
-      url (string): API endpoint URL, called once per input row (once if no input); {{ column }} is the current row's value, filled in by Prophecy (e.g. 'https://api.x.com/users/{{ user_id }}')
-      waitForAsync (boolean): When enabled. polls the API until asyncPathQuery evaluates false or maxAttempts is reached
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_rest_api, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_rest_api(oAuthConnector=none, targetColumnName=none, url=none, method=none, body=none, params=none, headers=none, parseAPIResponse=none, autoFlattenStruct=none, authType=none, credentials=none) %}
     {%- set definition = {'oAuthConnector': oAuthConnector, 'targetColumnName': targetColumnName, 'url': url, 'method': method, 'body': body, 'params': params, 'headers': headers, 'parseAPIResponse': parseAPIResponse, 'autoFlattenStruct': autoFlattenStruct, 'authType': authType, 'credentials': credentials} -%}

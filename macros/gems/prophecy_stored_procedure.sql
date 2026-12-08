@@ -12,24 +12,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a StoredProcedure, from its gem spec. All named:
-      connectionType (string)
-      connector (connector): The connection to run the procedure on when isExternalConnection is true. Its kind is mssql or postgres
-      externalParameters (array)
-        each item is a dict:
-          expression (string)
-          kind (string)
-          mode (string)
-          name (string)
-      isExternalConnection (boolean)
-      parameters (object): Map of parameter names to column expressions. Keys are stored procedure parameter names. values are column references or expressions from input data. Example -. Passes row data to procedure
-      passThroughColumns (array): List of columns to pass through from input to output. Each entry is a source column and the expression that produces it. Used to maintain context from input rows alongside procedure results.
-        each item is a dict:
-          column (string)
-          expression (string)
-      procedureParameters (array): Procedure parameter metadata populated by planner. Contains parameter names. types. and directions (IN/OUT/INOUT). Automatically filled during query planning. Do not set manually. Used internally for execution planning
-      storedProcedureIdentifier (string): Fully qualified name of the stored procedure to call. Format - database.schema.procedure_name or schema.procedure_name depending on database. mydb.dbo.sp_process_data. (SQL Server). my_schema.process_data. (PostgreSQL). Required to identify which procedure to execute
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_stored_procedure, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_stored_procedure(connector=none, storedProcedureIdentifier=none, parameters=none, passThroughColumns=none) %}
     {%- set definition = {'connector': connector, 'storedProcedureIdentifier': storedProcedureIdentifier, 'parameters': parameters, 'passThroughColumns': passThroughColumns} -%}

@@ -18,21 +18,6 @@
 
     Transform and write can be in the same model, as above.
 -#}
-{#- Reference for whoever writes this call: the arguments of a SalesforceTarget, from its gem spec.
-    All named (strings quoted, booleans and numbers bare; a nested property joins its levels with __):
-      connection = the connection name
-      format = 'salesforce'
-      write_mode (string)
-      kind = 'SalesforceTarget'
-      connector__kind = 'salesforce'
-      for format = 'salesforce':
-        format__properties__bulkMode (boolean)
-        format__properties__description (string): Optional description of the data format. Human-readable text explaining the purpose or characteristics of this format configuration. Useful for documentation and understanding format settings in complex pipelines
-        format__properties__externalId (string)
-      of the target itself:
-        properties__externalId (string): External ID field name for upsert operations in Salesforce. Used to match existing records. Email__c or Account_ID__c. When specified with upsert write mode. Salesforce updates existing records or inserts new ones based on this field
-        properties__objectName (string): Salesforce standard or custom object name to write data to. Examples - Account or Contact or CustomObject__c. Specifies which Salesforce object will receive the data. Required for identifying target object
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_salesforce, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_salesforce(connection=none, format=none) %}
     {%- set definition = {'kind': 'SalesforceTarget', 'connection': connection, 'format': format} -%}

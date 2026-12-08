@@ -11,15 +11,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a Directory, from its gem spec. All named:
-      addSheetNameColumn (boolean): When true, adds a sheet_name column: each .xlsx file gives one row per sheet, and other entries get an empty sheet_name. Default is false
-      connector (any): The connection to list through; its kind matches integration
-      integration (string): Where to list: databricks (Unity Catalog volumes), s3, sftp, onedrive, sharepoint, smartsheet or snowflake (stage)
-      password (string): Password for opening password-protected .xlsx files when addSheetNameColumn is true; the same password is used for every file. Empty for unprotected files
-      path (string): Folder to list, in the integration's form: databricks '/Volumes/catalog/schema/volume/folder'; s3 a folder in the connection's bucket, e.g. 'landing/2026' (an s3://bucket/ prefix is ignored); sftp a server path, e.g. '/home/user/incoming'; onedrive or sharepoint a folder in the drive, e.g. '/Reports'; snowflake a stage path, e.g. '@my_stage/folder'
-      pattern (string): Keeps only entries whose name matches, e.g. '*.csv' or 'data_*'. Matches the name, not the path; * and ? only. Empty keeps everything
-      recursive (boolean): When true, also lists everything inside subfolders. Default is false
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_directory, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_directory(connector=none, integration=none, path=none) %}
     {%- set definition = {'connector': connector, 'integration': integration, 'path': path} -%}

@@ -7,5 +7,5 @@ require-dbt-version:
 macro-paths:
 - "macros"
 vars:
-  prophecy_external_basics_version: "0.1.0.dev1"
-  prophecy_external_basics_orchestrate_commit: "915becffe2625760bdbc920eb772958e404e065c"
+  prophecy_external_basics_version: "0.1.0.dev2"
+  prophecy_external_basics_orchestrate_commit: "7dd620b4af6a8e3ed22587e0161a0c24eddc0409"

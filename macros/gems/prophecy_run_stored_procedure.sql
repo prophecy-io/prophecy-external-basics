@@ -11,11 +11,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a RunStoredProcedure, from its gem spec. All named:
-      connectionType (string)
-      connector (connector): The connection to run the stored procedure on
-      storedProcedure (string)
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_run_stored_procedure, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_run_stored_procedure(connector=none) %}
     {%- set definition = {'connector': connector} -%}

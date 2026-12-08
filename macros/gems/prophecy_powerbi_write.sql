@@ -13,20 +13,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a PowerBIWrite, from its gem spec. All named:
-      connection (any): Power BI connection name; required
-      datasetID (string): GUID of the existing dataset to write into. Used when datasetType is datasetID
-      datasetName (string): Name of the dataset each run creates. Used when datasetType is datasetName
-      datasetTables (array): One entry per input, in input order; entry N has inputAlias 'in<N>'. tableName is the Power BI table. With datasetID: writeMode 'append' or 'overwrite' (default), overwriteSchema 'Yes' or 'No' (default)
-        each item is a dict:
-          inputAlias (string)
-          overwriteSchema (string)
-          tableName (string)
-          writeMode (string)
-      datasetType (string): datasetName (default): every run creates a new dataset named datasetName; writeMode and overwriteSchema are ignored. datasetID: writes into the existing dataset datasetID, using writeMode and overwriteSchema
-      skipIfZeroRows (boolean): When true, skips the write when the input has no rows. Default is false
-      workspaceName (string): Power BI workspace name, exactly as in Power BI, e.g. 'Sales Analytics'
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_powerbi_write, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_powerbi_write(connection=none, workspaceName=none, datasetType=none, datasetTables=none) %}
     {%- set definition = {'connection': connection, 'workspaceName': workspaceName, 'datasetType': datasetType, 'datasetTables': datasetTables} -%}

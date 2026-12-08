@@ -12,13 +12,6 @@
       }) }}
     Downstream models read port outN with {{ prophecy_model_multi_output(ref('<this model>'), N) }} in SQL, dbt.ref('<this model>', port=N) in Python.
 -#}
-{#- Reference for whoever writes this call: the arguments of a Condition, from its gem spec. All named:
-      conditions (array): Ordered condition branches; the first true one gets all rows
-        each item is a dict:
-          expression (string): SQL boolean expression for the branch; one true/false value over the whole input, read as in0. Parameters go inside the string as {{ var('x') }}, e.g. (SELECT COUNT(*) FROM in0) > {{ var('min_rows') }}
-          portSlug (string): Output port slug
-      outputPortSlugs (array): Every output port in port order, including the one with no condition (the "else" branch). Each is named out<N>
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_condition, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_condition() %}
     {%- set definition = {} -%}

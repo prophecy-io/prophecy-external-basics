@@ -35,6 +35,16 @@ meta.prophecy_arguments. Every argument is optional: pass only what you set.
 A nested setting is one argument whose name joins its levels with __, for example
 format__properties__header. A list, a free-form map or a secret is one argument, by its own name.
 
+Fields of an entry in meta.prophecy_arguments besides name, type and description:
+
+- applicable_for_<field>: [values]: the argument applies only when the call passes <field>
+  as one of these values. Today only applicable_for_format, on the format settings of the
+  sources and targets that read or write several formats, e.g. applicable_for_format: [xlsx].
+- items: the argument is a list of dicts; these are the keys of each dict.
+
+Other conditions, such as an argument used only when another one is true, are in the
+descriptions.
+
 Prophecy reads meta.prophecy_arguments to tell whether an installed version of this package
 knows an argument; when it does not, it asks you to upgrade the package.
 

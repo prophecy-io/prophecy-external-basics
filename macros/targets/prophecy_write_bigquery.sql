@@ -18,21 +18,6 @@
 
     Transform and write can be in the same model, as above.
 -#}
-{#- Reference for whoever writes this call: the arguments of a BigQueryTarget, from its gem spec.
-    All named (strings quoted, booleans and numbers bare; a nested property joins its levels with __):
-      connection = the connection name
-      format = 'bigquery'
-      write_mode (string)
-      kind = 'BigQueryTarget'
-      connector__kind = 'bigquery'
-      for format = 'bigquery':
-        format__properties__parquetBatchRows (integer): Number of rows written to the staging Parquet file per batch. Larger batches produce larger row groups at the cost of more memory. Only applies when the connection has a GCS bucket. Leave empty to use the default of 10000.
-        format__properties__useDropAndCreate (boolean): For the overwrite write mode - drop and recreate the table instead of truncating it in place. Requires the DROP privilege.
-      of the target itself:
-        properties__tableFullName__database (string): Name of the database where the table resides. production or analytics_db or dev_warehouse. Top level container in data warehouse hierarchy
-        properties__tableFullName__name (string): Name of the table itself. customers or orders or fact_sales. Actual table identifier within the schema
-        properties__tableFullName__schema (string): Name of the schema within the database. public or dbo or sales_schema. Second level container for organizing tables
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_bigquery, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_bigquery(connection=none, format=none) %}
     {%- set definition = {'kind': 'BigQueryTarget', 'connection': connection, 'format': format} -%}

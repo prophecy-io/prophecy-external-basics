@@ -13,12 +13,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a TableauWrite, from its gem spec. All named:
-      connection (any): Tableau connection name; required
-      dataSource (string): Published data source name, from the gem's one input; created, or replaced if it exists
-      projectName (string): Name of the Tableau project where the data source will be published, e.g. 'default'
-      skipIfZeroRows (boolean): When true, skips the write when the input has no rows. Default is false
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_tableau_write, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_tableau_write(connection=none) %}
     {%- set definition = {'connection': connection} -%}

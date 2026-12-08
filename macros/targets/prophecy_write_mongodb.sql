@@ -18,18 +18,6 @@
 
     Transform and write can be in the same model, as above.
 -#}
-{#- Reference for whoever writes this call: the arguments of a MongoDBTarget, from its gem spec.
-    All named (strings quoted, booleans and numbers bare; a nested property joins its levels with __):
-      connection = the connection name
-      format = 'mongodb'
-      write_mode (string)
-      kind = 'MongoDBTarget'
-      connector__kind = 'mongodb'
-      of the target itself:
-        properties__tableFullName__database (string): Name of the database where the table resides. production or analytics_db or dev_warehouse. Top level container in data warehouse hierarchy
-        properties__tableFullName__name (string): Name of the table itself. customers or orders or fact_sales. Actual table identifier within the schema
-        properties__tableFullName__schema (string): Name of the schema within the database. public or dbo or sales_schema. Second level container for organizing tables
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_mongodb, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_mongodb(connection=none, format=none) %}
     {%- set definition = {'kind': 'MongoDBTarget', 'connection': connection, 'format': format} -%}

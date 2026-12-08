@@ -11,11 +11,6 @@
           )
       }) }}
 -#}
-{#- Reference for whoever writes this call: the arguments of a RunQuery, from its gem spec. All named:
-      sqlQuery (string): Standalone SQL script to execute. Accepts any statement type (DDL. DML. TCL. etc.) and multiple statements separated by semicolons. No result set is returned. Runs as pre or post SQL depending on the gem phase
-      tableConnector (any): Database connection configuration. Type depends on TableIntegration. Contains the selected connection used to establish the warehouse session for executing the query
-      tableIntegration (string): Database connection type to run the SQL against. Supported values - oracle. mssql. synapse. redshift. postgres. hana. Determines which warehouse the standalone query is executed on
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_run_query, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_run_query(tableConnector=none) %}
     {%- set definition = {'tableConnector': tableConnector} -%}

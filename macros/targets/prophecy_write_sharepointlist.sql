@@ -18,18 +18,6 @@
 
     Transform and write can be in the same model, as above.
 -#}
-{#- Reference for whoever writes this call: the arguments of a SharepointListTarget, from its gem spec.
-    All named (strings quoted, booleans and numbers bare; a nested property joins its levels with __):
-      connection = the connection name
-      format = 'sharepoint_list'
-      write_mode (string)
-      kind = 'SharepointListTarget'
-      connector__kind = 'sharepoint'
-      for format = 'sharepoint_list':
-        format__properties__skipIfZeroRows (boolean): If true, skip writing if the input has no rows.
-      of the target itself:
-        properties__listName (string): Display name (or internal name/GUID) of the SharePoint List to write to. All input rows are posted as new list items via the Graph API.
--#}
 {#- Every argument this macro accepts, all optional, with its type and description: macros/prophecy_external_basics.yml, macro prophecy_write_sharepointlist, meta.prophecy_arguments. Pass only what you set. -#}
 {% macro prophecy_write_sharepointlist(connection=none, format=none) %}
     {%- set definition = {'kind': 'SharepointListTarget', 'connection': connection, 'format': format} -%}
