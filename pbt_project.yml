@@ -1,6 +1,6 @@
 name: "prophecy_external_basics"
 description: ''
-version: "0.1.0.dev3"
+version: "0.1.0"
 author: null
 language: sql
 buildSystem: ''
