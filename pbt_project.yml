@@ -1,6 +1,6 @@
 name: "prophecy_external_basics"
 description: ''
-version: "0.1.0.dev2"
+version: "0.1.0.dev3"
 author: null
 language: sql
 buildSystem: ''
@@ -26,90 +26,97 @@ sqlModels: {}
 sqlSnapshots: {}
 sqlTests: {}
 sqlMacros:
-  .prophecy/metadata/sqlmacros/prophecy_condition:
-    name: prophecy_condition
+  .prophecy/metadata/sqlmacros/condition:
+    name: condition
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_condition.sql
-  .prophecy/metadata/sqlmacros/prophecy_directory:
-    name: prophecy_directory
+      - macros/gems/condition.sql
+  .prophecy/metadata/sqlmacros/directory:
+    name: directory
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_directory.sql
-  .prophecy/metadata/sqlmacros/prophecy_dynamic_input:
-    name: prophecy_dynamic_input
+      - macros/gems/directory.sql
+  .prophecy/metadata/sqlmacros/dynamic_input:
+    name: dynamic_input
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_dynamic_input.sql
-  .prophecy/metadata/sqlmacros/prophecy_email:
-    name: prophecy_email
+      - macros/gems/dynamic_input.sql
+  .prophecy/metadata/sqlmacros/email:
+    name: email
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_email.sql
-  .prophecy/metadata/sqlmacros/prophecy_pipeline:
-    name: prophecy_pipeline
+      - macros/gems/email.sql
+  .prophecy/metadata/sqlmacros/pipeline:
+    name: pipeline
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_pipeline.sql
-  .prophecy/metadata/sqlmacros/prophecy_powerbi_write:
-    name: prophecy_powerbi_write
+      - macros/gems/pipeline.sql
+  .prophecy/metadata/sqlmacros/powerbi_write:
+    name: powerbi_write
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_powerbi_write.sql
-  .prophecy/metadata/sqlmacros/prophecy_rest_api:
-    name: prophecy_rest_api
+      - macros/gems/powerbi_write.sql
+  .prophecy/metadata/sqlmacros/rest_api:
+    name: rest_api
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_rest_api.sql
-  .prophecy/metadata/sqlmacros/prophecy_run_query:
-    name: prophecy_run_query
+      - macros/gems/rest_api.sql
+  .prophecy/metadata/sqlmacros/run_query:
+    name: run_query
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_run_query.sql
-  .prophecy/metadata/sqlmacros/prophecy_run_stored_procedure:
-    name: prophecy_run_stored_procedure
+      - macros/gems/run_query.sql
+  .prophecy/metadata/sqlmacros/run_stored_procedure:
+    name: run_stored_procedure
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_run_stored_procedure.sql
-  .prophecy/metadata/sqlmacros/prophecy_stored_procedure:
-    name: prophecy_stored_procedure
+      - macros/gems/run_stored_procedure.sql
+  .prophecy/metadata/sqlmacros/stored_procedure:
+    name: stored_procedure
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_stored_procedure.sql
-  .prophecy/metadata/sqlmacros/prophecy_tableau_write:
-    name: prophecy_tableau_write
+      - macros/gems/stored_procedure.sql
+  .prophecy/metadata/sqlmacros/tableau_write:
+    name: tableau_write
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_tableau_write.sql
-  .prophecy/metadata/sqlmacros/prophecy_visualize:
-    name: prophecy_visualize
+      - macros/gems/tableau_write.sql
+  .prophecy/metadata/sqlmacros/visualize:
+    name: visualize
     macroType: query
     description: null
     author: null
     files:
-      - macros/gems/prophecy_visualize.sql
+      - macros/gems/visualize.sql
+  .prophecy/metadata/sqlmacros/inputs:
+    name: inputs
+    macroType: expression
+    description: null
+    author: null
+    files:
+      - macros/inputs.sql
   .prophecy/metadata/sqlmacros/prophecy_orchestrated:
     name: prophecy_orchestrated
     macroType: Materialization
@@ -124,328 +131,321 @@ sqlMacros:
     author: null
     files:
       - macros/materializations/prophecy_target.sql
-  .prophecy/metadata/sqlmacros/prophecy_inputs:
-    name: prophecy_inputs
-    macroType: expression
-    description: null
-    author: null
-    files:
-      - macros/prophecy_inputs.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_adls:
-    name: prophecy_read_adls
+  .prophecy/metadata/sqlmacros/read_adls:
+    name: read_adls
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_adls.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_bigquery:
-    name: prophecy_read_bigquery
+      - macros/sources/read_adls.sql
+  .prophecy/metadata/sqlmacros/read_bigquery:
+    name: read_bigquery
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_bigquery.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_databricks:
-    name: prophecy_read_databricks
+      - macros/sources/read_bigquery.sql
+  .prophecy/metadata/sqlmacros/read_databricks:
+    name: read_databricks
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_databricks.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_databricksvolume:
-    name: prophecy_read_databricksvolume
+      - macros/sources/read_databricks.sql
+  .prophecy/metadata/sqlmacros/read_databricksvolume:
+    name: read_databricksvolume
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_databricksvolume.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_db2:
-    name: prophecy_read_db2
+      - macros/sources/read_databricksvolume.sql
+  .prophecy/metadata/sqlmacros/read_db2:
+    name: read_db2
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_db2.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_gcs:
-    name: prophecy_read_gcs
+      - macros/sources/read_db2.sql
+  .prophecy/metadata/sqlmacros/read_gcs:
+    name: read_gcs
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_gcs.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_hana:
-    name: prophecy_read_hana
+      - macros/sources/read_gcs.sql
+  .prophecy/metadata/sqlmacros/read_hana:
+    name: read_hana
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_hana.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_mongodb:
-    name: prophecy_read_mongodb
+      - macros/sources/read_hana.sql
+  .prophecy/metadata/sqlmacros/read_mongodb:
+    name: read_mongodb
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_mongodb.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_mssql:
-    name: prophecy_read_mssql
+      - macros/sources/read_mongodb.sql
+  .prophecy/metadata/sqlmacros/read_mssql:
+    name: read_mssql
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_mssql.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_onedrive:
-    name: prophecy_read_onedrive
+      - macros/sources/read_mssql.sql
+  .prophecy/metadata/sqlmacros/read_onedrive:
+    name: read_onedrive
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_onedrive.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_oracle:
-    name: prophecy_read_oracle
+      - macros/sources/read_onedrive.sql
+  .prophecy/metadata/sqlmacros/read_oracle:
+    name: read_oracle
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_oracle.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_postgres:
-    name: prophecy_read_postgres
+      - macros/sources/read_oracle.sql
+  .prophecy/metadata/sqlmacros/read_postgres:
+    name: read_postgres
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_postgres.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_prophecyfilesystem:
-    name: prophecy_read_prophecyfilesystem
+      - macros/sources/read_postgres.sql
+  .prophecy/metadata/sqlmacros/read_prophecyfilesystem:
+    name: read_prophecyfilesystem
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_prophecyfilesystem.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_redshift:
-    name: prophecy_read_redshift
+      - macros/sources/read_prophecyfilesystem.sql
+  .prophecy/metadata/sqlmacros/read_redshift:
+    name: read_redshift
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_redshift.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_s3:
-    name: prophecy_read_s3
+      - macros/sources/read_redshift.sql
+  .prophecy/metadata/sqlmacros/read_s3:
+    name: read_s3
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_s3.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_salesforce:
-    name: prophecy_read_salesforce
+      - macros/sources/read_s3.sql
+  .prophecy/metadata/sqlmacros/read_salesforce:
+    name: read_salesforce
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_salesforce.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_sftp:
-    name: prophecy_read_sftp
+      - macros/sources/read_salesforce.sql
+  .prophecy/metadata/sqlmacros/read_sftp:
+    name: read_sftp
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_sftp.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_sharepoint:
-    name: prophecy_read_sharepoint
+      - macros/sources/read_sftp.sql
+  .prophecy/metadata/sqlmacros/read_sharepoint:
+    name: read_sharepoint
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_sharepoint.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_sharepointlist:
-    name: prophecy_read_sharepointlist
+      - macros/sources/read_sharepoint.sql
+  .prophecy/metadata/sqlmacros/read_sharepointlist:
+    name: read_sharepointlist
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_sharepointlist.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_smartsheet:
-    name: prophecy_read_smartsheet
+      - macros/sources/read_sharepointlist.sql
+  .prophecy/metadata/sqlmacros/read_smartsheet:
+    name: read_smartsheet
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_smartsheet.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_snowflake:
-    name: prophecy_read_snowflake
+      - macros/sources/read_smartsheet.sql
+  .prophecy/metadata/sqlmacros/read_snowflake:
+    name: read_snowflake
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_snowflake.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_snowflakestage:
-    name: prophecy_read_snowflakestage
+      - macros/sources/read_snowflake.sql
+  .prophecy/metadata/sqlmacros/read_snowflakestage:
+    name: read_snowflakestage
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_snowflakestage.sql
-  .prophecy/metadata/sqlmacros/prophecy_read_synapse:
-    name: prophecy_read_synapse
+      - macros/sources/read_snowflakestage.sql
+  .prophecy/metadata/sqlmacros/read_synapse:
+    name: read_synapse
     macroType: query
     description: null
     author: null
     files:
-      - macros/sources/prophecy_read_synapse.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_adls:
-    name: prophecy_write_adls
+      - macros/sources/read_synapse.sql
+  .prophecy/metadata/sqlmacros/write_adls:
+    name: write_adls
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_adls.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_bigquery:
-    name: prophecy_write_bigquery
+      - macros/targets/write_adls.sql
+  .prophecy/metadata/sqlmacros/write_bigquery:
+    name: write_bigquery
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_bigquery.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_databricks:
-    name: prophecy_write_databricks
+      - macros/targets/write_bigquery.sql
+  .prophecy/metadata/sqlmacros/write_databricks:
+    name: write_databricks
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_databricks.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_databricksvolume:
-    name: prophecy_write_databricksvolume
+      - macros/targets/write_databricks.sql
+  .prophecy/metadata/sqlmacros/write_databricksvolume:
+    name: write_databricksvolume
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_databricksvolume.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_db2:
-    name: prophecy_write_db2
+      - macros/targets/write_databricksvolume.sql
+  .prophecy/metadata/sqlmacros/write_db2:
+    name: write_db2
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_db2.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_gcs:
-    name: prophecy_write_gcs
+      - macros/targets/write_db2.sql
+  .prophecy/metadata/sqlmacros/write_gcs:
+    name: write_gcs
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_gcs.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_hana:
-    name: prophecy_write_hana
+      - macros/targets/write_gcs.sql
+  .prophecy/metadata/sqlmacros/write_hana:
+    name: write_hana
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_hana.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_mongodb:
-    name: prophecy_write_mongodb
+      - macros/targets/write_hana.sql
+  .prophecy/metadata/sqlmacros/write_mongodb:
+    name: write_mongodb
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_mongodb.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_mssql:
-    name: prophecy_write_mssql
+      - macros/targets/write_mongodb.sql
+  .prophecy/metadata/sqlmacros/write_mssql:
+    name: write_mssql
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_mssql.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_onedrive:
-    name: prophecy_write_onedrive
+      - macros/targets/write_mssql.sql
+  .prophecy/metadata/sqlmacros/write_onedrive:
+    name: write_onedrive
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_onedrive.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_oracle:
-    name: prophecy_write_oracle
+      - macros/targets/write_onedrive.sql
+  .prophecy/metadata/sqlmacros/write_oracle:
+    name: write_oracle
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_oracle.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_postgres:
-    name: prophecy_write_postgres
+      - macros/targets/write_oracle.sql
+  .prophecy/metadata/sqlmacros/write_postgres:
+    name: write_postgres
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_postgres.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_prophecyfilesystem:
-    name: prophecy_write_prophecyfilesystem
+      - macros/targets/write_postgres.sql
+  .prophecy/metadata/sqlmacros/write_prophecyfilesystem:
+    name: write_prophecyfilesystem
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_prophecyfilesystem.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_redshift:
-    name: prophecy_write_redshift
+      - macros/targets/write_prophecyfilesystem.sql
+  .prophecy/metadata/sqlmacros/write_redshift:
+    name: write_redshift
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_redshift.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_s3:
-    name: prophecy_write_s3
+      - macros/targets/write_redshift.sql
+  .prophecy/metadata/sqlmacros/write_s3:
+    name: write_s3
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_s3.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_salesforce:
-    name: prophecy_write_salesforce
+      - macros/targets/write_s3.sql
+  .prophecy/metadata/sqlmacros/write_salesforce:
+    name: write_salesforce
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_salesforce.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_sftp:
-    name: prophecy_write_sftp
+      - macros/targets/write_salesforce.sql
+  .prophecy/metadata/sqlmacros/write_sftp:
+    name: write_sftp
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_sftp.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_sharepoint:
-    name: prophecy_write_sharepoint
+      - macros/targets/write_sftp.sql
+  .prophecy/metadata/sqlmacros/write_sharepoint:
+    name: write_sharepoint
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_sharepoint.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_sharepointlist:
-    name: prophecy_write_sharepointlist
+      - macros/targets/write_sharepoint.sql
+  .prophecy/metadata/sqlmacros/write_sharepointlist:
+    name: write_sharepointlist
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_sharepointlist.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_smartsheet:
-    name: prophecy_write_smartsheet
+      - macros/targets/write_sharepointlist.sql
+  .prophecy/metadata/sqlmacros/write_smartsheet:
+    name: write_smartsheet
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_smartsheet.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_snowflake:
-    name: prophecy_write_snowflake
+      - macros/targets/write_smartsheet.sql
+  .prophecy/metadata/sqlmacros/write_snowflake:
+    name: write_snowflake
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_snowflake.sql
-  .prophecy/metadata/sqlmacros/prophecy_write_snowflakestage:
-    name: prophecy_write_snowflakestage
+      - macros/targets/write_snowflake.sql
+  .prophecy/metadata/sqlmacros/write_snowflakestage:
+    name: write_snowflakestage
     macroType: query
     description: null
     author: null
     files:
-      - macros/targets/prophecy_write_snowflakestage.sql
+      - macros/targets/write_snowflakestage.sql
 sqlSeeds: {}
 sqlSources: {}
 sqlUnreferencedSources: {}
